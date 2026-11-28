@@ -32,7 +32,7 @@ void DrawWorld(Transform * camera)
     world_shader.setUniform("projection", sf::Glsl::Mat4(glm::value_ptr(projection)));
     world_shader.setUniform("view", sf::Glsl::Mat4(glm::value_ptr(view)));
     bool need_recalc = false;
-    int view_dist = 10;
+    int view_dist = 3;
     for (int z = floor(camera->position.z / CHUNK_SIZE) - view_dist; z <= floor(camera->position.z / CHUNK_SIZE) + view_dist; ++z) {
         for (int x = floor(camera->position.x / CHUNK_SIZE) - view_dist; x <= floor(camera->position.x / CHUNK_SIZE) + view_dist; ++x) {
             long long key = coordsToKey(x, z);
@@ -64,8 +64,12 @@ void DrawWorld(Transform * camera)
                 glm::value_ptr(glm::translate(glm::mat4(1.0f), glm::vec3(x * (int)CHUNK_SIZE, 0, z * (int)CHUNK_SIZE)))
             ));
 
-            std::cout << "Drawing " << x << "; " << z << std::endl;
-            world_shader.setUniform("textures", world[key].textures);
+            //std::cout << "Drawing " << x << "; " << z << std::endl;
+
+            //world_shader.setUniform("textures", world[key].textures);
+            sf::Texture *t = world[key].textures;
+            sf::Texture::bind(t);
+
             world[key].Draw();
             //sf::sleep(sf::milliseconds(20));
 

@@ -370,6 +370,6 @@ void Chunk::Recalculate()
             pixels[CHUNK_SIZE*z*4 + x*4 + 3] = 255;
         }
     }
-    textures.create(CHUNK_SIZE, CHUNK_SIZE);
-    textures.update(pixels);
+    textures->create(CHUNK_SIZE, CHUNK_SIZE);
+    textures->update(pixels);
 }

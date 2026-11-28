@@ -20,7 +20,10 @@ class Chunk
     sf::Vector2i perlinVector;
     bool generated;
     Tile tiles[CHUNK_SIZE][CHUNK_SIZE];
-    sf::Texture textures;
+
+    //sf::Texture textures;
+    sf::Texture *textures = new sf::Texture();
+
     float height[CHUNK_SIZE][CHUNK_SIZE];
     std::vector<Object> objects;
     std::vector<Unit> units;
